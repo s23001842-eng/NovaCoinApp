@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>NovaCoin Admin Control Panel</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 650px; margin: 30px auto; padding: 20px; background: #0B0E11; color: #EAECEF; }
+    .card { background: #1E2329; padding: 20px; border-radius: 12px; border: 1px solid #F0B90B; }
+    input, button { width: 100%; padding: 10px; margin: 8px 0; box-sizing: border-box; border-radius: 6px; border: none; }
+    input { background: #2B3139; color: #EAECEF; }
+    button { background: #F0B90B; color: #0B0E11; font-weight: bold; cursor: pointer; }
+    label { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+    label input { width: auto; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>⚙️ NovaCoin লাইভ অ্যাডমিন কন্ট্রোল</h2>
+    <input type="text" id="brandTitle" value="NovaCoin Pro [DEMO]" placeholder="অ্যাপের নাম">
+    <input type="text" id="noticeText" placeholder="নোটিশ ব্যানার টেক্সট">
+    <label><input type="checkbox" id="tradingEnabled" checked> স্পট ট্রেডিং চালু (On/Off)</label>
+    <label><input type="checkbox" id="withdrawEnabled" checked> উইথড্র চালু (On/Off)</label>
+    <label><input type="checkbox" id="swapEnabled" checked> সোয়াপ চালু (On/Off)</label>
+    <label><input type="checkbox" id="p2pEnabled" checked> P2P চালু (On/Off)</label>
+    <label><input type="checkbox" id="mintingEnabled" checked> কয়েন তৈরি (Minting) চালু</label>
+    <input type="number" step="0.01" id="nvcPriceUsd" value="2.50" placeholder="NVC দাম (USD)">
+    <input type="number" step="0.01" id="tradingFeePercent" value="0.1" placeholder="ট্রেডিং ফি (%)">
+    <input type="number" id="annualMintLimit" value="1000000" placeholder="বাৎসরিক লিমিট">
+    <input type="number" id="mintEndYear" value="2036" placeholder="সময়সীমা (সাল)">
+    <button onclick="saveExchangeConfig()">অ্যাপে আপডেট পাঠান</button>
+  </div>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const firebaseConfig = { apiKey: "YOUR_API_KEY", authDomain: "YOUR_PROJECT.firebaseapp.com", projectId: "YOUR_PROJECT_ID" };
+    const db = getFirestore(initializeApp(firebaseConfig));
+
+    window.saveExchangeConfig = async () => {
+      await setDoc(doc(db, "exchange_config", "main"), {
+        brandTitle: document.getElementById("brandTitle").value,
+        noticeText: document.getElementById("noticeText").value,
+        tradingEnabled: document.getElementById("tradingEnabled").checked,
+        withdrawEnabled: document.getElementById("withdrawEnabled").checked,
+        swapEnabled: document.getElementById("swapEnabled").checked,
+        p2pEnabled: document.getElementById("p2pEnabled").checked,
+        mintingEnabled: document.getElementById("mintingEnabled").checked,
+        nvcPriceUsd: parseFloat(document.getElementById("nvcPriceUsd").value),
+        tradingFeePercent: parseFloat(document.getElementById("tradingFeePercent").value),
+        annualMintLimit: parseInt(document.getElementById("annualMintLimit").value),
+        mintEndYear: parseInt(document.getElementById("mintEndYear").value)
+      }, { merge: true });
+      alert("সব সেটিংস লাইভ অ্যাপে আপডেট হয়েছে!");
+    };
+  </script>
+</body>
+</html>

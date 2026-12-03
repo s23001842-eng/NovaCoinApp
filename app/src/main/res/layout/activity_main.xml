@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0B0E11"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="14dp">
+
+        <TextView
+            android:id="@+id/tvBrandTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="NovaCoin Pro [DEMO]"
+            android:textColor="#F0B90B"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnCurrencySwitch"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginEnd="6dp"
+            android:backgroundTint="#1E2329"
+            android:minWidth="0dp"
+            android:paddingHorizontal="10dp"
+            android:text="BDT ▾"
+            android:textColor="#EAECEF"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnAdminPanel"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:backgroundTint="#F0B90B"
+            android:minWidth="0dp"
+            android:paddingHorizontal="10dp"
+            android:text="Admin"
+            android:textColor="#0B0E11"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/noticeBanner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#1E2329"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="8dp">
+
+        <TextView
+            android:id="@+id/tvNoticeBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="📢 টেস্ট মোড: Admin বাটন থেকে সব সিস্টেম ও কয়েন সাপ্লাই কন্ট্রোল করুন"
+            android:textColor="#F0B90B"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <include
+            android:id="@+id/tabHome"
+            layout="@layout/tab_home" />
+
+        <include
+            android:id="@+id/tabMarkets"
+            layout="@layout/tab_markets"
+            android:visibility="gone" />
+
+        <include
+            android:id="@+id/tabTrade"
+            layout="@layout/tab_trade"
+            android:visibility="gone" />
+
+        <include
+            android:id="@+id/tabWallet"
+            layout="@layout/tab_wallet"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#181A20"
+        app:itemIconTint="#F0B90B"
+        app:itemTextColor="#EAECEF"
+        app:menu="@menu/bottom_nav_menu" />
+
+</LinearLayout>
