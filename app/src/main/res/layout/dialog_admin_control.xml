@@ -12,47 +12,59 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="⚙️ অ্যাডমিন কন্ট্রোল প্যানেল"
+            android:text="⚙️ সম্পূর্ণ অ্যাডমিন কন্ট্রোল প্যানেল"
             android:textColor="#F0B90B"
-            android:textSize="17sp"
+            android:textSize="16sp"
             android:textStyle="bold" />
 
         <androidx.appcompat.widget.SwitchCompat
             android:id="@+id/swTrading"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:text="স্পট ট্রেডিং চালু (On/Off)" />
+            android:layout_marginTop="8dp"
+            android:text="স্পট ট্রেডিং ও অর্ডার বুক (On/Off)" />
 
         <androidx.appcompat.widget.SwitchCompat
             android:id="@+id/swWithdraw"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="উইথড্র সিস্টেম চালু (On/Off)" />
+            android:text="উইথড্র / সেন্ড (On/Off)" />
 
         <androidx.appcompat.widget.SwitchCompat
             android:id="@+id/swSwap"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="কয়েন সোয়াপ চালু (On/Off)" />
+            android:text="কয়েন কনভার্ট / সোয়াপ (On/Off)" />
 
         <androidx.appcompat.widget.SwitchCompat
             android:id="@+id/swP2p"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="P2P সিস্টেম চালু (On/Off)" />
+            android:text="P2P মার্কেটপ্লেস (On/Off)" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/swStaking"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="আর্ন / স্টেকিং (On/Off)" />
 
         <androidx.appcompat.widget.SwitchCompat
             android:id="@+id/swMinting"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="কয়েন তৈরি (Minting) চালু (On/Off)" />
+            android:text="কয়েন তৈরি / Minting (On/Off)" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/swKyc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="উইথড্রতে KYC বাধ্যতামূলক (On/Off)" />
 
         <EditText
             android:id="@+id/etAdminNotice"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="8dp"
             android:hint="নোটিশ বার টেক্সট" />
 
         <EditText
@@ -67,6 +79,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="ট্রেডিং ফি (%)"
+            android:inputType="numberDecimal" />
+
+        <EditText
+            android:id="@+id/etAdminApy"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="স্টেকিং প্রফিট APY (%)"
             android:inputType="numberDecimal" />
 
         <EditText

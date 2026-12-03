@@ -3,44 +3,73 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="14dp">
+    android:padding="12dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/tvTradeStatus"
+        <!-- পেয়ার হেডার ও প্রাইস -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="NVC / USDT স্পট ট্রেডিং (ডেমো)"
-            android:textColor="#F0B90B"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-        <TextView
-            android:id="@+id/tvTradePairPrice"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="1 NVC = $2.50"
-            android:textColor="#0ECB81"
-            android:textSize="22sp"
-            android:textStyle="bold" />
+            <Button
+                android:id="@+id/btnTradePairSwitch"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:backgroundTint="#1E2329"
+                android:text="NVC/USDT ▾"
+                android:textColor="#F0B90B"
+                android:textStyle="bold" />
 
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            app:cardBackgroundColor="#1E2329"
-            app:cardCornerRadius="14dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
+            <TextView
+                android:id="@+id/tvTradePairPrice"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:text="$2.50"
+                android:textColor="#0ECB81"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvTradeStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Spot (Demo)"
+                android:textColor="#848E9C"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- ক্যান্ডেলস্টিক চার্ট -->
+        <com.example.novacoin.views.CandlestickChartView
+            android:id="@+id/candleChart"
+            android:layout_width="match_parent"
+            android:layout_height="145dp"
+            android:layout_marginTop="8dp" />
+
+        <!-- ২-কলাম: বাম পাশে Buy/Sell, ডান পাশে Live Order Book -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <!-- বাম কলাম: অর্ডার প্যানেল -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1.15"
+                android:background="#1E2329"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:padding="10dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -50,74 +79,228 @@
                     <Button
                         android:id="@+id/btnBuyMode"
                         android:layout_width="0dp"
-                        android:layout_height="40dp"
-                        android:layout_marginEnd="6dp"
+                        android:layout_height="34dp"
+                        android:layout_marginEnd="4dp"
                         android:layout_weight="1"
                         android:backgroundTint="#0ECB81"
-                        android:text="কিনুন (BUY)"
+                        android:padding="0dp"
+                        android:text="Buy"
                         android:textColor="#0B0E11"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
 
                     <Button
                         android:id="@+id/btnSellMode"
                         android:layout_width="0dp"
-                        android:layout_height="40dp"
+                        android:layout_height="34dp"
                         android:layout_weight="1"
                         android:backgroundTint="#2B3139"
-                        android:text="বিক্রি (SELL)"
+                        android:padding="0dp"
+                        android:text="Sell"
                         android:textColor="#EAECEF"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnOrderType"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="34dp"
+                    android:layout_marginTop="6dp"
+                    android:backgroundTint="#2B3139"
+                    android:padding="0dp"
+                    android:text="Market Order ▾"
+                    android:textColor="#EAECEF"
+                    android:textSize="11sp" />
+
+                <EditText
+                    android:id="@+id/etLimitPrice"
+                    android:layout_width="match_parent"
+                    android:layout_height="38dp"
+                    android:layout_marginTop="6dp"
+                    android:background="#2B3139"
+                    android:hint="Limit দাম (USD)"
+                    android:inputType="numberDecimal"
+                    android:paddingHorizontal="8dp"
+                    android:textColor="#EAECEF"
+                    android:textColorHint="#848E9C"
+                    android:textSize="12sp"
+                    android:visibility="gone" />
+
+                <EditText
+                    android:id="@+id/etTradeAmount"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="6dp"
+                    android:background="#2B3139"
+                    android:hint="পরিমাণ (Amount)"
+                    android:inputType="numberDecimal"
+                    android:paddingHorizontal="8dp"
+                    android:textColor="#EAECEF"
+                    android:textColorHint="#848E9C"
+                    android:textSize="12sp" />
+
+                <!-- ২৫%, ৫০%, ৭৫%, ১০০% বাটন -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnPct25"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="0dp"
+                        android:layout_height="28dp"
+                        android:layout_marginEnd="2dp"
+                        android:layout_weight="1"
+                        android:backgroundTint="#2B3139"
+                        android:minWidth="0dp"
+                        android:padding="0dp"
+                        android:text="25%"
+                        android:textColor="#848E9C"
+                        android:textSize="10sp" />
+
+                    <Button
+                        android:id="@+id/btnPct50"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="0dp"
+                        android:layout_height="28dp"
+                        android:layout_marginEnd="2dp"
+                        android:layout_weight="1"
+                        android:backgroundTint="#2B3139"
+                        android:minWidth="0dp"
+                        android:padding="0dp"
+                        android:text="50%"
+                        android:textColor="#848E9C"
+                        android:textSize="10sp" />
+
+                    <Button
+                        android:id="@+id/btnPct75"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="0dp"
+                        android:layout_height="28dp"
+                        android:layout_marginEnd="2dp"
+                        android:layout_weight="1"
+                        android:backgroundTint="#2B3139"
+                        android:minWidth="0dp"
+                        android:padding="0dp"
+                        android:text="75%"
+                        android:textColor="#848E9C"
+                        android:textSize="10sp" />
+
+                    <Button
+                        android:id="@+id/btnPct100"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="0dp"
+                        android:layout_height="28dp"
+                        android:layout_weight="1"
+                        android:backgroundTint="#2B3139"
+                        android:minWidth="0dp"
+                        android:padding="0dp"
+                        android:text="100%"
+                        android:textColor="#848E9C"
+                        android:textSize="10sp" />
                 </LinearLayout>
 
                 <TextView
                     android:id="@+id/tvAvailableTradeBalance"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:text="উপলব্ধ ব্যালেন্স: 500.00 USDT"
+                    android:layout_marginTop="6dp"
+                    android:text="ব্যালেন্স: 500.00 USDT"
                     android:textColor="#848E9C"
-                    android:textSize="12sp" />
-
-                <EditText
-                    android:id="@+id/etTradeAmount"
-                    android:layout_width="match_parent"
-                    android:layout_height="46dp"
-                    android:layout_marginTop="8dp"
-                    android:background="#2B3139"
-                    android:hint="পরিমাণ লিখুন (NVC)"
-                    android:inputType="numberDecimal"
-                    android:paddingHorizontal="12dp"
-                    android:textColor="#EAECEF"
-                    android:textColorHint="#848E9C" />
+                    android:textSize="10sp" />
 
                 <TextView
                     android:id="@+id/tvTradeTotal"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:text="মোট মূল্য: $0.00"
+                    android:layout_marginTop="4dp"
+                    android:text="মোট: $0.00"
                     android:textColor="#EAECEF"
-                    android:textSize="14sp" />
+                    android:textSize="11sp" />
 
                 <TextView
                     android:id="@+id/tvTradeFeeInfo"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="অ্যাডমিন ফি: 0.1%"
+                    android:text="ফি: 0.1%"
                     android:textColor="#848E9C"
-                    android:textSize="12sp" />
+                    android:textSize="10sp" />
 
                 <Button
                     android:id="@+id/btnExecuteTrade"
                     android:layout_width="match_parent"
-                    android:layout_height="46dp"
-                    android:layout_marginTop="14dp"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="8dp"
                     android:backgroundTint="#0ECB81"
-                    android:text="NVC কিনুন (Buy)"
+                    android:text="Buy NVC"
                     android:textColor="#0B0E11"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+
+            <!-- ডান কলাম: লাইভ অর্ডার বুক -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.85"
+                android:background="#181A20"
+                android:orientation="vertical"
+                android:padding="8dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Order Book (Demo)"
+                    android:textColor="#848E9C"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/llOrderBookAsks"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:orientation="vertical" />
+
+                <TextView
+                    android:id="@+id/tvOrderBookMidPrice"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:paddingVertical="6dp"
+                    android:text="$2.50"
+                    android:textColor="#F0B90B"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/llOrderBookBids"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Open Orders সেকশন -->
+        <TextView
+            android:id="@+id/tvOpenOrdersHeader"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="ওপেন অর্ডার (Open Orders)"
+            android:textColor="#EAECEF"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/llOpenOrders"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="vertical" />
     </LinearLayout>
 </ScrollView>

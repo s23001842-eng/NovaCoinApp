@@ -22,13 +22,32 @@
                 android:orientation="vertical"
                 android:padding="16dp">
 
-                <TextView
-                    android:id="@+id/tvTotalFiatLabel"
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="মোট পোর্টফোলিও ব্যালেন্স (BDT)"
-                    android:textColor="#848E9C"
-                    android:textSize="12sp" />
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvTotalFiatLabel"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="মোট ব্যালেন্স (BDT)"
+                        android:textColor="#848E9C"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/tvKycBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="#2B3139"
+                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="3dp"
+                        android:text="KYC: Verified (Demo)"
+                        android:textColor="#0ECB81"
+                        android:textSize="10sp" />
+                </LinearLayout>
 
                 <TextView
                     android:id="@+id/tvTotalBalance"
@@ -40,16 +59,17 @@
                     android:textSize="28sp"
                     android:textStyle="bold" />
 
+                <!-- সারি ১: ডিপোজিট, উইথড্র, কনভার্ট -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
+                    android:layout_marginTop="12dp"
                     android:orientation="horizontal">
 
                     <Button
                         android:id="@+id/btnQuickDeposit"
                         android:layout_width="0dp"
-                        android:layout_height="38dp"
+                        android:layout_height="36dp"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="1"
                         android:backgroundTint="#F0B90B"
@@ -63,7 +83,7 @@
                         android:id="@+id/btnQuickWithdraw"
                         style="@style/Widget.Material3.Button.TonalButton"
                         android:layout_width="0dp"
-                        android:layout_height="38dp"
+                        android:layout_height="36dp"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="1"
                         android:backgroundTint="#2B3139"
@@ -76,30 +96,64 @@
                         android:id="@+id/btnQuickSwap"
                         style="@style/Widget.Material3.Button.TonalButton"
                         android:layout_width="0dp"
-                        android:layout_height="38dp"
-                        android:layout_marginEnd="6dp"
+                        android:layout_height="36dp"
                         android:layout_weight="1"
                         android:backgroundTint="#2B3139"
                         android:padding="0dp"
-                        android:text="সোয়াপ"
+                        android:text="কনভার্ট"
                         android:textColor="#EAECEF"
                         android:textSize="11sp" />
+                </LinearLayout>
+
+                <!-- সারি ২: P2P, Earn/Staking, History -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:orientation="horizontal">
 
                     <Button
                         android:id="@+id/btnQuickP2p"
                         style="@style/Widget.Material3.Button.TonalButton"
                         android:layout_width="0dp"
-                        android:layout_height="38dp"
+                        android:layout_height="36dp"
+                        android:layout_marginEnd="6dp"
                         android:layout_weight="1"
                         android:backgroundTint="#2B3139"
                         android:padding="0dp"
-                        android:text="P2P"
+                        android:text="P2P ট্রেড"
+                        android:textColor="#F0B90B"
+                        android:textSize="11sp" />
+
+                    <Button
+                        android:id="@+id/btnQuickEarn"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="0dp"
+                        android:layout_height="36dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:backgroundTint="#2B3139"
+                        android:padding="0dp"
+                        android:text="আর্ন / স্টেক"
+                        android:textColor="#0ECB81"
+                        android:textSize="11sp" />
+
+                    <Button
+                        android:id="@+id/btnQuickHistory"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="0dp"
+                        android:layout_height="36dp"
+                        android:layout_weight="1"
+                        android:backgroundTint="#2B3139"
+                        android:padding="0dp"
+                        android:text="হিস্ট্রি"
                         android:textColor="#EAECEF"
                         android:textSize="11sp" />
                 </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- নিজস্ব কয়েন (Tokenomics) কার্ড -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -193,7 +247,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="14dp"
             android:layout_marginBottom="8dp"
             android:text="হট মার্কেট (লাইভ প্রাইস)"
             android:textColor="#EAECEF"
